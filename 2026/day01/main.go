@@ -10,9 +10,10 @@ import (
 	"strings"
 )
 
-// main reads the input file and performs the task in the directions.txt.
-// Here we count the appearances of IDs and multiply together the 3 most
-// common for part 1 and the 3 least common for part 2.
+// Day01 solves Advent of Code 2026 day 1: multiply the three most
+// common IDs (part 1) and the three least common (part 2).
+//
+// https://adventofcode.com/2026/day/1
 func main() {
 	data, err := os.ReadFile("input.txt")
 	if err != nil {
@@ -29,7 +30,8 @@ func main() {
 	fmt.Println("part2:", product(ids[len(ids)-3:]))
 }
 
-// countIDs makes a map of the ids to a count of their number of appearances.
+// countIDs makes a map of the ids to a count of their number of appearances
+// and returns an error identifying the first line that isn't an integer.
 func countIDs(lines []string) (map[int]int, error) {
 	counts := make(map[int]int)
 	for i, line := range lines {
@@ -42,8 +44,7 @@ func countIDs(lines []string) (map[int]int, error) {
 	return counts, nil
 }
 
-// sortByCount creates an ascending, sorted slice from a map where the value
-// of each entry is an int.
+// sortByCount returns the IDs in counts ordered from most to least frequent.
 func sortByCount(counts map[int]int) []int {
 	ids := make([]int, 0, len(counts))
 	for id := range counts {
@@ -53,7 +54,7 @@ func sortByCount(counts map[int]int) []int {
 	return ids
 }
 
-// product multiplies each int in a slice together and returns it.
+// product returns the product of nums.
 func product(nums []int) int {
 	res := 1
 	for _, num := range nums {
