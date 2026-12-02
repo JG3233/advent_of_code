@@ -1,3 +1,7 @@
+// Day01 solves Advent of Code 2026 day 1: multiply the three most
+// common IDs (part 1) and the three least common (part 2).
+//
+// https://adventofcode.com/2026/day/1
 package main
 
 import (
@@ -10,10 +14,6 @@ import (
 	"strings"
 )
 
-// Day01 solves Advent of Code 2026 day 1: multiply the three most
-// common IDs (part 1) and the three least common (part 2).
-//
-// https://adventofcode.com/2026/day/1
 func main() {
 	data, err := os.ReadFile("input.txt")
 	if err != nil {
