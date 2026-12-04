@@ -30,7 +30,8 @@ func main() {
 	fmt.Println("part2:", rotatedSquares)
 }
 
-// makeTrees constructs a map of Points representing where trees exist in the grid.
+// makeTrees constructs a map of Points representing where trees
+// exist in the grid. Also return grid size for use by square counters.
 func makeTrees(lines []string) (map[Point]bool, int) {
 	trees := make(map[Point]bool)
 	for r, line := range lines {
@@ -59,7 +60,7 @@ func countSquares(trees map[Point]bool, size int) int {
 }
 
 // countRotatedSquares counts the number of squares in a square grid
-// including those that are rotated, not just at a 90 degree angle.
+// including those that are rotated, not just axis-aligned.
 func countRotatedSquares(trees map[Point]bool, size int) int {
 	squares := 0
 	for r := 0; r < size; r++ {
