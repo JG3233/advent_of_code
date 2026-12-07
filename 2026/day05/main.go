@@ -197,6 +197,8 @@ func app(a string) func(int) int {
 	}
 }
 
+// capped enforces that any operation that would force the display
+// to go beyond 4 digits instead returns the original value
 func capped(btn func(int) int) func(int) int {
 	return func(n int) int {
 		res := btn(n)
