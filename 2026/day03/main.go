@@ -61,7 +61,7 @@ func countSquares(trees map[Point]bool, size int) int {
 
 // countRotatedSquares counts the number of squares in a square grid
 // including those that are rotated, not just axis-aligned.
-func countRotatedSquares(trees map[Point]bool, size int) int {
+func countRotatedSquares(trees map[Point]bool, size int) int { // NOSONAR: brute-force puzzle loop
 	squares := 0
 	for r := 0; r < size; r++ {
 		for c := 0; c < size; c++ {
